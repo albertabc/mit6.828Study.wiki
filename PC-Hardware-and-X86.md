@@ -34,5 +34,6 @@ The +127 is easy, 0111 1111. But why -128? How -128 is represented in computer?
 I study a lot of answers:
 1. It is an artificial rule: 2's complement united +0 and -0, so -0 = 1000 0000 identifies -128.(Actually it is logical)
 2. In fact, I use the 9th bit to try to make it clear according to the 2's complement. +128 = 0 1000 0000
-1's complement: 1 0111 1111; 2's complement: 1 0111 1111 + 1 = 1 1000 0000 = (-128). This is only a comprehensive method. Actually, the see the -128 = 1000 0000 as a rule is much clear and no confusion.
+1's complement: 1 0111 1111; 2's complement: 1 0111 1111 + 1 = 1 1000 0000 = (-128). This is only a comprehensive method. Actually, see the -128 = 1000 0000 as a rule is much clear and no confusion.
 3. In depth, modular. For 8 bits, the mod is 256. Yet, -127 mod 256 = 129. So in computer representation, -127 = 129(1000 0001). -128 mod 256 = 128, so the representation, -128 = 128. At this time, I see +128 as unsigned integer.
+4. On the other hand, -128 = 1000 0000 is also logical. First, it is certain and no confusion that, -127 = 1000 0001, and according to arithmetic, -128 = 127 - 1 = 1000 0001 - 1 = 1000 0000. But I think it is just the result of the rule -128 = 1000 0000 rather than the reason.    
