@@ -21,4 +21,18 @@ This issue is mainly because:
 
 1. nasm -f elf first.asm   -f elf = -f elf32 (as its help message)
 2. But default I will output x86_64 executable. In fact the mismatch occurs in linking progress.
-The resolve method is : gcc -m32 (it is the same with ld -m elf_i386). The it works! 
+The resolve method is : gcc -m32 (it is the same with ld -m elf_i386). Then it works! 
+
+***
+### Issue 2
+The range of the signed integer representation, for example, 8 bit, one byte.
+
+First, the answer is -128~+127.
+
+The +127 is easy, 0111 1111. But why -128? How -128 is represented in computer?
+
+I study a lot of answers:
+1. It is an artificial rule: 2's complement united +0 and -0, so -0 = 1000 0000 identifies -128.(Actually it is logical)
+2. In fact, I use the 9th bit to try to make it clear according to the 2's complement. +128 = 0 1000 0000
+1's complement: 1 0111 1111; 2's complement: 1 0111 1111 + 1 = 1 1000 0000 = (-128). This is only a comprehensive method. Actually, the see the -128 = 1000 0000 as a rule is much clear and no confusion.
+3. In depth, modular. For 8 bits, the mod is 256. Yet, -127 mod 256 = 129. So in computer representation, -127 = 129(1000 0001). -128 mod 256 = 128, so the representation, -128 = 128. At this time, I see +128 as unsigned integer.
