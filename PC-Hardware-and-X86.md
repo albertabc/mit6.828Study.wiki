@@ -86,9 +86,16 @@ What I want to emphasize is "Why x86 use Little Endian", this is the first time 
 As the text said, in brief, **it is very logical and it is very convenient for cpu since no extra operation required.**
 The byte in AL will be stored to 0x0 (as an example), and AH higher than AL, so the data in AH will be stored in 0x1. This is what means "lower bits in lower address".
 
-This is very natural for CPU although it is not so human rw behavior.
+This is very natural for CPU although it is not so human r/w behavior.
 
+***
 ### Issue 5
 C function parameters pass
 
 "Under the C calling convention, the arguments of a function are pushed on the stack in the _**reverse**_ order that they appear in the function call."
+
+***
+### Issue 6
+C function return value
+
+Except floating point, it uses EAX register. Floating point, it uses ST0.
