@@ -55,10 +55,35 @@ it is -1). Obviously, op1 > op2, but difference < 0 from cmp directive.
 This is because the range of one byte signed integer is -128~+127, at the same time, the cpu cannot differ unsigned and signed data, so it will compute the result and set the FLAGS register. And the programmer should
 use the bits in FLAGS to differ the signed and unsigned logically.
 
-**Further, in fact, the less than or greater than is not the result "cmp" directive tell us directly. It is the result of the programmer justification according to the bits in FLAGS.**
+**Further, in fact, the less than or greater than is not the result "cmp" directive tell us directly. It is the result of the programmer justification according to the bits in FLAGS since the programmer self knows the operands are signed or unsigned.**
 
-In order to validate above point, I write a simple test code.
+In order to validate above point, I write a simple test code. op1 = 0x7F, op2 = 0x80
+
+    mov byte al, [op1]
+    mov byte bl, [op2]
+    cmp al, bl
+    dump_regs 1
+
+And the result is:
+FLAGS = 0A87
+
+![](https://gss0.bdstatic.com/94o3dSag_xI4khGkpoWK1HF6hhy/baike/c0%3Dbaike80%2C5%2C5%2C80%2C26/sign=c33cf50643a98226accc2375ebebd264/cb8065380cd79123bf25e307ad345982b3b780ff.jpg)
+
+Observed: OF = 1, SF = 1, ZF = 0, CF = 1
+
+It can be seen OF is set. This means:
+
+1. If we see 0x7F, 0x80 as unsigned integer, according to ZF = 0, CF = 1 0x7F < 0x80. It is correct.
+2. If we see 0x7F, 0x80 as signed integer, according to OF = 1, SF = 1, 0x7F > 0x80 although the difference is negative. It is correct.
 
 ***
 ### Issue 4
 What is Big Endian and  Little Endian? Why x86 use Little Endian? How to determine the Endianness?
+
+In fact, these questions are resolved in the text book.
+What I want to emphasize is "Why x86 use Little Endian", this is the first time I know the reason.
+
+As the text said, in brief, **it is very logical and it is very convenient for cpu since no extra operation required.**
+The byte in AL will be stored to 0x0 (as an example), and AH higher than AL, so the data in AH will be stored in 0x1. This is what means "lower bits in lower address".
+
+This is very natural for CPU although it is not so human rw behavior.
