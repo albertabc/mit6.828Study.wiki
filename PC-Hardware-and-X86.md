@@ -46,6 +46,18 @@ cmp op1, op2
 
 In fact, it executes op1 - op2, and determines the difference is greater than 0 or not.
 For unsigned integer, it is simple. 
+But for signed integer, it is a little difficult.
+The root cause is the difference < 0 sometimes does not mean op1 < op2 and this is caused by "**overflow**".
+One byte for example:
+op1 = 127, op2 = -128, op1 - op2 = -1 (On the point of arithmetic, it is 255. But for one byte signed integer,
+it is -1). Obviously, op1 > op2, but difference < 0 from cmp directive.
+
+This is because the range of one byte signed integer is -128~+127, at the same time, the cpu cannot differ unsigned and signed data, so it will compute the result and set the FLAGS register. And the programmer should
+use the bits in FLAGS to differ the signed and unsigned logically.
+
+**Further, in fact, the less than or greater than is not the result "cmp" directive tell us directly. It is the result of the programmer justification according to the bits in FLAGS.**
+
+In order to validate above point, I write a simple test code.
 
 ***
 ### Issue 4
