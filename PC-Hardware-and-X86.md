@@ -42,6 +42,10 @@ I study a lot of answers:
 ### Issue 3
 cmp directive and overflow underflow
 
+cmp op1, op2
+
+In fact, it executes op1 - op2, and determines the difference is greater than 0 or not.
+For unsigned integer, it is simple. 
 
 ***
 ### Issue 4
