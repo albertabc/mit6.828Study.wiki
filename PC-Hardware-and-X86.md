@@ -3,7 +3,9 @@
 2. Read Appendix A "PC Hardware"
 3. Read Appendix B "The boot loader"
 4. In order to dive into Appendix B and Exercise 1 in lab1, I decide to go through assembly language as
-lab lecture recommended. The book is https://pdos.csail.mit.edu/6.828/2017/readings/pcasm-book.pdf
+lab lecture recommended. The book is https://pdos.csail.mit.edu/6.828/2018/readings/pcasm-book.pdf
+(1, 2, 3, 4, 6 are done)
+5. Learning the http://www.delorie.com/djgpp/doc/brennan/brennan_att_inline_djgpp.html "The Syntax" part
 
 ***
 The author of the recommended book is Paul A. Carter
