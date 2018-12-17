@@ -8,8 +8,8 @@ This wiki will record what problem I meet when I do the assignment, homework and
 ***
 # Day 1
 ## Construct lab environment
-1. Official lab1 url https://pdos.csail.mit.edu/6.828/2017/labs/lab1/
-2. Official tools page: https://pdos.csail.mit.edu/6.828/2017/tools.html
+1. Official lab1 url https://pdos.csail.mit.edu/6.828/2018/labs/lab1/
+2. Official tools page: https://pdos.csail.mit.edu/6.828/2018/tools.html
 2. In order to reproduce the class environment, so I clone course's qemu repository into my computer. And two issues
 occur:
 * In fact, there are a lot of external projects in other repository, and they are introduced to this qemu
