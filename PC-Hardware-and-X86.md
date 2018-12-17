@@ -99,3 +99,8 @@ C function parameters pass
 C function return value
 
 Except floating point, it uses EAX register. Floating point, it uses ST0.
+
+***
+### Issue 7
+Floating point representation in computer.
+It is very important for me and I have to know this.
