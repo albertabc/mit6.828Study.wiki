@@ -16,4 +16,4 @@ Segment fault(core dump)
 Analyze:
 I use -g to add debug information. And locale the issue code. It is inb(STATUS_PORT).
 But I do not know what it is wrong and why it is core dump. I guess it may be related to the privilege.
-In order to confirm this solution, I write another[/home/albert/project/test2.jpg](/home/albert/project/test2.jpg)
+In order to confirm this solution, I write another assembly code based on Day2 assemble framework.
