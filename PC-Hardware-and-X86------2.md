@@ -40,4 +40,4 @@ The related concept is Port-Mapped I/O. The following article is very clear.
 https://www.bogotobogo.com/Embedded/memory_mapped_io_vs_port_mapped_isolated_io.php
 
 And in order to avoid the lost of the article, I _**reprint**_ this article into my workspace
-https://github.com/albertabc/mit6.828Study/blob/master/useful-doc/memory-mapped-io.docx
+https://github.com/albertabc/mit6.828Study/blob/master/useful-doc/lesson2/memory-mapped-io.docx
