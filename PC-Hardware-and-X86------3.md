@@ -17,4 +17,4 @@ What is real mode? And what is protect mode?
 ***
 ## Issue 2
 What the following piece of code mean in boot.S?
-
+![A20 part in boot/boot.S](https://github.com/albertabc/mit6.828Study/blob/master/images/A20_boot_S.png)
