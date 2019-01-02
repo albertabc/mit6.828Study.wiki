@@ -5,7 +5,7 @@
 2. Study Appendix B "The boot loader"
 ***
 ## Issue 1
-What is real mode? And what is protect mode?
+### What is real mode? And what is protect mode?
 
 (1). Both are CPU operation mode
 
@@ -16,7 +16,7 @@ What is real mode? And what is protect mode?
 (4). After understanding the above 3 points, the addressing mode is the key important difference.
 ***
 ## Issue 2
-What the following piece of code mean in boot.S?
+### What the following piece of code mean in boot.S?
 
 ![A20 part in boot/boot.S](https://github.com/albertabc/mit6.828Study/blob/master/images/A20_boot_S.png)
 
@@ -43,7 +43,7 @@ Bit 1 : it will be set to 1 when Input Buffer is full, and will be set to 0 when
 
 Bit 0 : it will be set to 1 when Output Buffer is full, and will be set to 0 when data is fetched by CPU.
 
-Why use "0x2" to justify "not busy" ?
+### Why use "0x2" to justify "not busy" ?
 
 (1). "test 0x2, %al" means 0x2 & %al, if the temp result is 0, then ZF = 1; else ZF = 0.
 
