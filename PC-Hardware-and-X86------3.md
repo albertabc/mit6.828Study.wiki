@@ -17,4 +17,9 @@ What is real mode? And what is protect mode?
 ***
 ## Issue 2
 What the following piece of code mean in boot.S?
+
 ![A20 part in boot/boot.S](https://github.com/albertabc/mit6.828Study/blob/master/images/A20_boot_S.png)
+
+In Appendix B, it says:
+
+"If the second bit of the keyboard controller's output port is low, the 21st physical address bit is always cleared; if high, the 21st bit acts normally. The boot loader must enable the 21st address bit using I/O to the keyboard controller on ports 0x64 and 0x60."
