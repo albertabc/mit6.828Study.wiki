@@ -113,5 +113,9 @@ My discussion is based on X86, related to this course.
 (2). Physical address space: 2^32 = 4 GB.
 
 10. **Is physical address really the location in physical memory?**
+***
+## Issue 5
+### What does "lgdt" code in boot.S do?
+
 
 
