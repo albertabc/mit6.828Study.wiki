@@ -94,7 +94,7 @@ My discussion is based on X86, related to this course.
 
 7.  **Why GDT has at most 8192 entries?**
 
-(1). There is only 13-bit as index in GDT. 2^13 = 8192.
+(1). There is only 13-bit as index in 16-bit segment register. 2^13 = 8192.
 
 (2). GDTR has 16-bit limit part. And each entry is 8 = 2^3 byte. So the max number of entries is 2^16 / 8 = 2^13 = 8192.
 
