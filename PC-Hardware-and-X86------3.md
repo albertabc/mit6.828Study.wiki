@@ -88,7 +88,7 @@ My discussion is based on X86, related to this course.
 
 (2). It has to be used combined with G(Granularity) bit. G = 1, sizeof(space unit) = 4KB; G = 0, sizeof(space unit) = 1 Byte.
 
-(3). This "limit" is not the "whole size limit". Actually, it is a number of space units. 
+(3). This "limit" is not the "whole size limit". Actually, it is the number of space units. 
 
 (4). **The whole size of a specific segment** is: **limit * sizeof(space unit)**.
 
