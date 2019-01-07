@@ -113,9 +113,71 @@ My discussion is based on X86, related to this course.
 (2). Physical address space: 2^32 = 4 GB.
 
 10. **Is physical address really the location in physical memory?**
+
+There is **no doubt** the answer is _**"Yes"**_.
 ***
 ## Issue 5
 ### What does "lgdt" code in boot.S do?
+
+The purpose of this piece of code is to **load GDT to GDTR**.
+
+The following paragraph is quoted from 80386 sw manual:
+
+"Before any segment register is changed in protected mode, the GDT register must point to a valid GDT. Initialization of the GDT and GDTR may be done in real-address mode. The GDT (as well as LDTs) should reside in RAM, because the processor modifies the accessed bit of descriptors."
+
+1. **What is "lgdt"?**
+
+(1). It is an instruction that "load GDT(Global Descriptor Table) to GDTR".
+
+(2). It has 6 bytes operands. The first 2 is limit size, namely the length of the GDT, actually the real number is the **len(GDT) - 1**; the last 4 is the base address of the GDT.
+
+(3). In 80386 sw manual, according to the bits of the operands, the base is different.
+
+1). 16-bit operands, 4-bytes base only uses 24 bits, and ignore the most significant 8 bits.
+
+2). 32-bit operands, 4-bytes base uses 32 bits.
+
+2. What is GDT?
+
+The key point to understand this concept is : it is a **data structure** which **resides in memory**. So it has a base address, and also has a length.
+
+3. What is GDTR?
+
+It is GDT Register. It is a **48-bits** register to store GDT 2-bytes limit + 4-bytes base.
+***
+## Issue 6
+### How do the boot loader convert Real-Address mode to Protected mode?
+
+set CR0 bit 0 as 1.
+***
+## Issue 7
+### What does the "ljmp $PROT_MODE_CSEG, $protcseg" do?
+
+1. "ljmp" is a far jump instruction. If you want to jump to **another segment**, you have to use far jump instruction. **ljmp base(cs value), offset**
+
+2. **Why PROT_MODE_CSEG = 0x8?**
+
+This issue confused me a lot of time. And I modified it to 0x7, 0x0, 0x18 and so on. And the system cannot boot up! After searching on the Internet without any clues, I finally know the reasons by myself suddenly.
+
+This value, in fact, is set myself in GDT. **0x8 is the offset of the Code Segment entry in GDT**! Meanwhile, I understand the PROT_MODE_DSEG = 0X10.
+
+
+***
+## Summary
+
+The aim of the 1st part of boot loader is to try its best to convert 16-bits real mode to 32-bits protected mode. In order to achieve this goal, it will do the following preparation jobs:
+
+1. Set up 16-bit code running environment: prepare 16-bits registers
+
+2. Enable A20: use keyboard controller, write 0xdf to 0x60 port.
+
+3. Load a valid GDT: lgdt gdtdesc
+
+4. Switch to protected mode: set CR0 bit 0 1, but no enable paging
+
+5. Set up 32-bit code running environment: prepare 32-bits registers(cs, ds, es, fs, gs, ss)(ljmp). In fact, this step can be also thought to set up C program running environment.
+
+6. Execute the 2nd part of boot loader: bootmain, written by C
 
 
 
