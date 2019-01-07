@@ -1,7 +1,7 @@
 # Day 4
 ***
 1. Do Lab1 and all its exercises
-2. Read Boot Loader source code
+2. Read Boot Loader source code, boot.S
 2. Study Appendix B "The boot loader"
 ***
 ## Issue 1
