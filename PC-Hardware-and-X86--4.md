@@ -16,3 +16,5 @@ Know the basic ELF, not in details. Something in Lab 1 Lecture is enough. And th
 And the following is the phsical memory layout after loading the kernel.
 
 ![physical memory layout after loading kernel](https://github.com/albertabc/mit6.828Study/blob/master/images/Loading_kernel_mem_layout.png)
+
+And the last, ELFHDR->e_entry = 0x10000c. **This is the kernel first instruction entry point.**
