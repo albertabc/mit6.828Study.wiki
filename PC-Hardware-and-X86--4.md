@@ -6,3 +6,13 @@
 ***
 
 In fact, there is nothing difficult in main.c. It is mainly for **loading kernel into memory and run**.
+***
+The following is based on JOS Lab1.
+
+Know the basic ELF, not in details. Something in Lab 1 Lecture is enough. And the following image is much clear.
+
+![main parts of ELF](https://github.com/albertabc/mit6.828Study/blob/master/images/simple_view_elf.png)
+
+And the following is the phsical memory layout after loading the kernel.
+
+![physical memory layout after loading kernel](https://github.com/albertabc/mit6.828Study/blob/master/images/Loading_kernel_mem_layout.png)
